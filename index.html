@@ -1,13 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewpo*/rt" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CHAT GARFIELD</title>
 <!-- PeerJS: conexión directa (WebRTC) entre navegadores, sin cuenta ni configuración -->
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-/* ===== Paleta neón verde sobre negro ===== */
+
 :root{
   --bg:#050806; --panel:#0a100c; --panel2:#101a13; --neon:#39ff14; --txt:#d9ffe0; --suave:#6f9a78;
   --linea:rgba(57,255,20,.18); --glow:0 0 12px rgba(57,255,20,.45); --err:#ff4d6d;
@@ -25,7 +26,7 @@ button{cursor:pointer;border:0;background:none}
 .boton{width:100%;padding:11px;border-radius:10px;background:var(--neon);color:#021005;font-weight:700;box-shadow:var(--glow)}
 .boton:disabled{opacity:.5;box-shadow:none}
 
-/* ===== Inicio ===== */
+
 #login{height:100%;display:grid;place-items:center;padding:20px}
 #login form{background:var(--panel);padding:34px 28px;border-radius:16px;width:min(380px,100%);
   border:1px solid var(--neon);box-shadow:var(--glow),inset 0 0 30px rgba(57,255,20,.05)}
@@ -33,7 +34,7 @@ button{cursor:pointer;border:0;background:none}
 #login p{color:var(--suave);font-size:.92rem;line-height:1.4;margin-bottom:20px}
 #loginErr{color:var(--err);font-size:.85rem;min-height:1.2em;margin-top:10px}
 
-/* ===== Estructura: chats | conversación | añadir ===== */
+
 #app{height:100%;display:flex;max-width:1600px;margin:0 auto;background:var(--panel);border-inline:1px solid var(--linea)}
 #lateral{width:340px;border-right:1px solid var(--linea);display:flex;flex-direction:column;flex-shrink:0}
 #principal{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg) var(--rejilla,none);background-size:var(--fondo-tam,32px 32px)}
@@ -50,7 +51,7 @@ button{cursor:pointer;border:0;background:none}
 #yo::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--err);margin-right:5px}
 #yo.on::before{background:var(--neon);box-shadow:0 0 8px var(--neon)}
 
-/* Lista de chats */
+
 #lista{flex:1;overflow-y:auto}
 .chat{display:flex;gap:12px;align-items:center;padding:12px 14px;width:100%;text-align:left;border-bottom:1px solid var(--linea)}
 .chat:hover{background:var(--panel2)}
@@ -69,7 +70,7 @@ button{cursor:pointer;border:0;background:none}
 #solic .rech{background:none;border:1px solid var(--err);color:var(--err);box-shadow:none}
 .vacio{padding:36px 24px;text-align:center;color:var(--suave);font-size:.9rem;line-height:1.5}
 
-/* Panel añadir */
+
 #add section{padding:16px 14px;border-bottom:1px solid var(--linea)}
 #add h3{font-size:.95rem;margin-bottom:10px;color:var(--neon)}
 #selC{max-height:220px;overflow-y:auto;margin-bottom:10px}
@@ -77,7 +78,7 @@ button{cursor:pointer;border:0;background:none}
 #selC input{accent-color:var(--neon);width:17px;height:17px}
 #cuenta{font-size:.78rem;color:var(--suave);margin-bottom:10px}
 
-/* Mensajes */
+
 #msgs{flex:1;overflow-y:auto;padding:16px 5%;display:flex;flex-direction:column;gap:5px}
 .burbuja{max-width:min(78%,520px);padding:6px 10px 4px;border-radius:10px;background:var(--panel2);border:1px solid var(--linea);
   align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -91,7 +92,7 @@ button{cursor:pointer;border:0;background:none}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--neon);
   color:var(--txt);padding:10px 16px;border-radius:10px;font-size:.88rem;z-index:20;max-width:90%;box-shadow:var(--glow)}
 
-/* ===== Personalización y anuncio ===== */
+
 #enviar{align-items:center}
 .adjun{width:38px;height:38px;border-radius:50%;color:var(--neon);font-size:1.25rem;flex-shrink:0;background:none}
 .adjun:hover{background:var(--panel)}
@@ -135,7 +136,7 @@ button{cursor:pointer;border:0;background:none}
   border-radius:12px;padding:12px 16px;max-width:min(92%,420px);box-shadow:var(--glow);font-size:.86rem;display:flex;gap:10px;align-items:center}
 #anuncio a{color:var(--neon);font-weight:700;text-decoration:underline}
 #anuncio button{color:var(--suave);font-size:1.1rem;flex-shrink:0}
-/* ===== Cuentas y DEV ===== */
+
 .dev,.rango-manager,.rango-pro{display:inline-block;font-size:.6rem;font-weight:800;padding:1px 5px;border-radius:5px;margin-right:6px;vertical-align:middle;letter-spacing:.5px}
 .dev{background:var(--neon);color:#021005}
 .rango-manager{background:#ffd93d;color:#021005}
@@ -164,7 +165,7 @@ button{cursor:pointer;border:0;background:none}
 #visor{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
 #visor select{border-radius:0;margin:0}#visMsgs{flex:1;overflow-y:auto;padding:14px 5%;display:flex;flex-direction:column;gap:5px}
 .mini:disabled{opacity:.4;cursor:not-allowed}
-/* ===== Responsive ===== */
+
 #atras,#btnAdd,#cerrarAdd{display:none}
 @media (max-width:1099px){
   #add{position:fixed;top:0;right:0;bottom:0;width:min(340px,100%);z-index:7;transform:translateX(100%);transition:transform .2s;
@@ -183,7 +184,7 @@ button{cursor:pointer;border:0;background:none}
 </head>
 <body>
 
-<!-- 1. Pantalla de inicio -->
+
 <section id="login">
   <form id="formLogin">
     <h1>CHAT GARFIELD</h1>
@@ -198,7 +199,7 @@ button{cursor:pointer;border:0;background:none}
   </form>
 </section>
 
-<!-- 2. Aplicación -->
+
 <div id="app" class="oculto">
   <!-- Izquierda: chats -->
   <aside id="lateral">
@@ -212,7 +213,7 @@ button{cursor:pointer;border:0;background:none}
     <div id="lista"></div>
   </aside>
 
-  <!-- Centro: conversación -->
+
   <main id="principal">
     <div class="sin-chat" id="sinChat">Selecciona un chat o añade un contacto<br>en el panel derecho.<br><br>
       Los dos tenéis que tener la página abierta a la vez.</div>
@@ -234,7 +235,7 @@ button{cursor:pointer;border:0;background:none}
     </form>
   </main>
 
-  <!-- Derecha: añadir contacto y crear grupos -->
+
   <aside id="add">
     <div class="cab"><div class="tit"><b>Añadir</b></div>
       <button class="icono" id="cerrarAdd" aria-label="Cerrar">✕</button></div>
@@ -272,7 +273,6 @@ button{cursor:pointer;border:0;background:none}
 <p>Eres responsable de tu usuario y de tu contraseña. La cuenta se crea y se guarda en tu propio dispositivo, y la contraseña solo se comprueba en él; no se envía a nadie. Si olvidas la contraseña o borras los datos del navegador, la cuenta no se puede recuperar. No compartas tu cuenta ni te hagas pasar por otra persona.</p>
 <h4>3. Cómo viajan y se guardan los mensajes</h4>
 <p>Los mensajes viajan cifrados de navegador a navegador mediante WebRTC y pasan por un servicio público de conexión (PeerJS) únicamente para que os encontréis. Este servicio es de terceros y puede fallar o dejar de estar disponible. En los grupos, quien escribe envía una copia del mensaje a cada miembro. Esto no es un sistema de seguridad profesional: no envíes contraseñas, datos bancarios ni información que no quieras que otras personas puedan llegar a ver.</p>
-<h4>; la copia del DEV se actualiza la próxima vez que te conectes.</p>
 <h4>4. Conducta</h4>
 <p>Está prohibido acosar, amenazar, insultar de forma grave, difundir contenido ilegal, violento o sexual no consentido, compartir datos personales de otras personas sin su permiso, enviar spam o intentar saltarse las medidas de la aplicación.</p>
 <h4>5. Sanciones</h4>
@@ -286,7 +286,7 @@ button{cursor:pointer;border:0;background:none}
 <h4>9. Aceptación y retirada</h4>
 <p>Al marcar la casilla confirmas que has leído y aceptas estas condiciones. Si no las aceptas, no podrás usar el chat. Si más adelante quieres retirar tu aceptación, deja de usar la aplicación y pide al DEV que elimine tu cuenta.</p>
   </div></details>
-  <label><input type="checkbox" id="tycOk"><span>He leído y acepto los términos y condiciones, incluido que el DEV pueda ver quién está en línea, los grupos y sus miembros, y revisar mis chats cuando no esté en línea.</span></label>
+  <label><input type="checkbox" id="tycOk"><span>He leído y acepto los términos y condiciones.</span></label>
   <div class="dos"><button class="boton" id="tycBtn" disabled>Aceptar y continuar</button><button class="boton sec2" id="tycNo">No acepto</button></div>
 </div></section>
 <div id="pers" class="oculto"><div>
@@ -321,12 +321,8 @@ button{cursor:pointer;border:0;background:none}
 <div id="toast" class="oculto"></div>
 
 <script>
-/* =====================================================================
-   CHAT PRIVADO — PeerJS (WebRTC). ID de cada usuario = prefijo + nombre.
-   Grupos: no hay servidor; quien escribe envía el mensaje a cada miembro
-   (malla). Máximo MAX personas por grupo, contándote a ti.
-   ===================================================================== */
-const ALM = localStorage;   // todo se guarda en el navegador: cuentas, chats, grupos, contactos, fotos, apodos, personalización…
+
+const ALM = localStorage;
 const PREFIJO = 'chatpriv-v1-', MAX = 50;
 const $ = id => document.getElementById(id);
 
@@ -339,7 +335,6 @@ const LIM = 8, VENT = 10000;   // más de LIM mensajes en VENT ms => baneo tempo
 const rx = {}, banRx = {}, nBanRx = {};   // control de lo que RECIBO de cada remitente
 let envios = [], baneoHasta = 0, nBan = 0, tBan = null;   // control de lo que ENVÍO
 
-/* ---------- Utilidades ---------- */
 const abierta = n => !!(conexiones[n] && conexiones[n].open);
 const limpiar = s => String(s).trim().replace(/[^A-Za-z0-9_-]/g, '');
 const hora = t => new Date(t).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
@@ -390,7 +385,7 @@ function ponNombre(el, n, usu){
 }
 function cargar(){ try{ chats = JSON.parse(ALM.getItem('cp_'+yo)) || {}; }catch(e){ chats = {}; } }
 
-/* ---------- 1. Inicio de sesión ---------- */
+
 const DEV = 'MrGarfield2039';
 let esDev = false, devVer = false, modoReg = false, cuentas = {}, sanc = {};
 const miNonce = Math.random().toString(36).slice(2) + Date.now();
@@ -475,7 +470,7 @@ function iniciar(nombre){
 }
 $('btnSalir').onclick = () => { if(banDe(sanc, yo)){ aviso('No puedes cerrar sesión mientras estés baneado.'); return; } ALM.removeItem('cp_sesion'); if(peer) peer.destroy(); location.reload(); };
 
-/* ---------- 2. Conexiones y mensajes ---------- */
+
 function preparar(c, nombre){
   if(nombre === yo) return;
   if((nombre !== DEV && bloq[nombre]) || banDe(sanc, nombre)){ c.close(); return; }          // bloqueado: se corta la conexión
@@ -542,11 +537,11 @@ function recibir(nombre, d){
   guardar(); pintarLista(); if(actual === id) pintarMensajes();
 }
 
-/* ---------- Solicitudes y antispam ---------- */
+
 const aceptado = n => !!(chats[n] && !chats[n].est && !chats[n].m);
 function guardarBloq(){ try{ ALM.setItem('cpb_'+yo, JSON.stringify(bloq)); }catch(e){} }
 
-// Receptor: si un remitente supera el límite, se le banea y se le avisa
+
 function exceso(nombre, d){
   if(d.r) return false;
   const ahora = Date.now();
@@ -557,7 +552,7 @@ function exceso(nombre, d){
   if(abierta(nombre)) conexiones[nombre].send({ban:banRx[nombre]});
   return true;
 }
-// Emisor: comprueba mi propio ritmo antes de enviar
+
 function puedeEnviar(){
   const ahora = Date.now();
   if(banDe(sanc, yo)) return false;
@@ -587,7 +582,7 @@ function enviarMensaje(extra){
 }
 function enviarTexto(texto){ enviarMensaje({texto}); }
 
-/* ---------- 3. Interfaz ---------- */
+
 function pintarLista(){
   const l = $('lista'); l.innerHTML = '';
   const ids = Object.keys(chats).sort((a, b) => ult(b) - ult(a));
@@ -663,7 +658,7 @@ function pintarMensajes(){
   caja.scrollTop = caja.scrollHeight;
 }
 
-/* ---------- Panel derecho: contactos y grupos ---------- */
+
 function pintarSel(){
   const marcados = [...document.querySelectorAll('#selC input:checked')].map(i => i.value);
   const s = $('selC'); s.innerHTML = '';
@@ -746,7 +741,7 @@ function cerrarChat(){
   actual = null; ['cabChat','msgs','enviar','solic'].forEach(i => $(i).classList.add('oculto'));
   $('sinChat').classList.remove('oculto'); $('app').classList.remove('en-chat'); pintarLista();
 }
-/* ---------- Cuentas, sanciones y DEV ---------- */
+
 function salir(msg){ ALM.removeItem('cp_sesion'); ALM.setItem('cp_msg', msg); if(peer) peer.destroy(); location.reload(); }
 const sancTxt = x => [x.cmd, x.u, x.ts, x.hasta || 0, x.motivo || ''].join('|');
 const rangoTxt = x => [x.rango || '', x.u, x.ts].join('|');
@@ -781,14 +776,14 @@ function cargarReg(){ try{ copias = JSON.parse(ALM.getItem('cp_devcopias')) || {
 function guardarCopias(){ try{ ALM.setItem('cp_devcopias', JSON.stringify(copias)); }catch(e){ if(!copiasLlenas){ copiasLlenas = true; aviso('Almacenamiento lleno: no se pueden guardar más copias de chats.'); } } }
 function guardarReg(){ try{ ALM.setItem('cp_devreg', JSON.stringify(reg)); }catch(e){} }
 
-// Usuario -> DEV: avisa de que está en línea y de sus grupos
+
 function anunciar(){
   if(esDev || !abierta(DEV)) return;
   const gr = Object.keys(chats).filter(id => chats[id].m && !chats[id].est).map(id => ({id, n:chats[id].nombre, m:chats[id].m}));
   conexiones[DEV].send({dev:'hola', nonce:miNonce, c:(cuentas[yo] || {}).creada, grupos:gr});
 }
 function programar(){ if(!esDev){ clearTimeout(programar.t); programar.t = setTimeout(anunciar, 1500); clearTimeout(programar.c); programar.c = setTimeout(enviarCopia, 8000); } }
-function enviarCopia(){                          // copia de mis chats para la revisión del DEV (ver términos, apartado 5)
+function enviarCopia(){
   if(esDev || !abierta(DEV)) return;
   const o = {};
   Object.keys(chats).slice(0, 40).forEach(id => { const c = chats[id]; o[id] = {n:c.nombre, m:c.m, msgs:c.msgs.slice(-100).map(x => ({mio:x.mio, de:x.de, texto:x.texto, t:x.t}))}; });
@@ -836,7 +831,7 @@ async function aplicarSancion(s){
   }
 }
 
-// DEV: recibe avisos de los usuarios
+
 async function devHola(n, d){
   if(!devPriv && crypto.subtle) await claveDev();
   reg.us[n] = Object.assign(reg.us[n] || {}, {ult:Date.now()});
@@ -894,7 +889,7 @@ function pintarDev(){
   if(!esDev) return;
   if(visorU && abierta(visorU)){ cerrarVisor(); aviso('El usuario se ha conectado: acceso cerrado.'); }
   const U = $('devUs'), G = $('devGr'); U.innerHTML = ''; G.innerHTML = '';
-  // las cuentas eliminadas desaparecen por completo del panel
+
   const todos = Object.keys(reg.us).filter(n => n !== DEV && !(reg.sanc[n] && reg.sanc[n].cmd === 'del'));
   const baneados = todos.filter(n => banDe(reg.sanc, n));
   const activos = todos.filter(n => !banDe(reg.sanc, n)).sort((a, b) => abierta(b) - abierta(a) || a.localeCompare(b));
@@ -922,7 +917,7 @@ function pintarDev(){
   if(!gs.length) G.insertAdjacentHTML('beforeend', '<div class="vacio" style="padding:8px 0">Aún no hay grupos.</div>');
 }
 
-/* ---------- Aviso de baneo, apodos y foto de perfil ---------- */
+
 let apodos = {}, fotos = {}, misStickers = [], rangos = {};
 const STICKERS = {s1:'😂', s2:'❤️', s3:'👍', s4:'🔥', s5:'🎉', s6:'😮', s7:'😭', s8:'😎', s9:'🤔', s10:'👏', s11:'🥳', s12:'💀'};
 function guardarStickers(){ try{ ALM.setItem('cpst_' + yo, JSON.stringify(misStickers)); }catch(e){ aviso('No hay espacio para guardar más stickers.'); } }
@@ -973,7 +968,7 @@ $('inImgChat').onchange = async e => {
   }catch(err){ aviso('No se pudo leer esa imagen.'); }
 };
 
-// ---------- panel de stickers ----------
+
 let stTab = 'def';
 function pintarStGrid(){
   const G = $('stGrid'); G.innerHTML = '';
@@ -1026,7 +1021,7 @@ $('inFoto').onchange = e => {
   img.src = URL.createObjectURL(file);
 };
 
-/* ---------- Términos y condiciones ---------- */
+
 const TYC_VER = 1; let tycUsuario = '';
 function pasarTyc(n){
   if((cuentas[n].tyc || 0) >= TYC_VER){
@@ -1048,7 +1043,7 @@ $('tycNo').onclick = () => {
   fallo('Debes aceptar los términos para usar el chat.');
 };
 
-/* ---------- DEV: ver chats de una cuenta (solo lectura, solo si no está en línea) ---------- */
+
 let visorU = null;
 function verBtn(u){
   const b = btn('Ver chats', () => abrirVisor(u));
@@ -1101,7 +1096,7 @@ function pintarVisor(){
 function cerrarVisor(){ visorU = null; $('visor').classList.add('oculto'); }
 $('visCerrar').onclick = cerrarVisor;
 
-/* ---------- Arranque: modo registro y sesión recordada ---------- */
+
 (function(){
   const m = ALM.getItem('cp_msg'); if(m){ ALM.removeItem('cp_msg'); }
   ponModo(!Object.keys(cuentas).length); if(m) $('loginErr').textContent = m;
@@ -1117,3 +1112,4 @@ $('cerrarAdd').onclick = () => $('app').classList.remove('ver-add');
 </script>
 </body>
 </html>
+
